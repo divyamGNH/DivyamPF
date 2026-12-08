@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 function ExperienceCard({
   status,
   statusColor,
@@ -53,9 +51,12 @@ function ExperienceCard({
       </div>
 
       {/* DETAILS */}
-      <ul className="space-y-2 text-sm opacity-80 mb-6 max-w-3xl">
+      <ul className="space-y-2 text-sm opacity-80 mb-6 max-w-3xl pl-8 sm:pl-0">
         {details.map((item, i) => (
-          <li key={i}>– {item}</li>
+          <li key={i} className="flex items-start gap-3">
+            <span aria-hidden="true">—</span>
+            <span>{item}</span>
+          </li>
         ))}
       </ul>
 
@@ -90,18 +91,34 @@ const ExperienceLanding = () => {
         <ExperienceCard
           status="CURRENT"
           statusColor="bg-green-500"
-          role="SDE Intern"
+          role="Software Development Engineer Intern"
           company="Confrnce"
-          duration="April 2026 – Present"
+          duration="May 2026 – Present"
           details={[
-            "Built a production-grade SFU in Go with Pion WebRTC, using dual PeerConnections to avoid blocking renegotiations.",
-            "Decoupled the SFU into a horizontally scalable gRPC microservice on AWS, implementing custom load balancing and scheduling.",
-            "Secured media cluster attachment by gating gRPC handshakes behind mTLS and per-node X.509 certificate validation.",
-            "Built the Next.js video calling client with adaptive network optimization and seamless SFU-to-mesh P2P switching.",
-            "Implemented cloud recording via AWS S3-compatible storage for scalable session recording and playback.",
+            "Built a Selective Forwarding Unit (SFU) in Go using Pion WebRTC with dual PeerConnections and independent SDP/ICE negotiation for publisher ingestion and subscriber distribution, preventing blocking renegotiations.",
+            "Decoupled the SFU into an independently deployable, horizontally scalable microservice using gRPC for control-plane communication with the Iris backend, scheduling rooms based on active room count and node CPU utilization.",
+            "Prevented unauthenticated node attachment to the media cluster using mTLS and per-node X.509 certificate validation.",
+            "Developed a Next.js video calling client for SDK validation, implementing adaptive network optimization and seamless switching between SFU and mesh P2P topologies.",
+            "Implemented S3-compatible session recording and playback; collaborated on RTSP camera recording and on-demand live streaming through the existing SFU.",
           ]}
           stack="Go · Pion · WebRTC · React · TypeScript · gRPC · S3 · Next.js"
           linkedinLink="https://www.linkedin.com/company/confrnce"
+        />
+
+        <ExperienceCard
+          status="COMPLETED"
+          statusColor="bg-[#C7B99B]"
+          role="Software Development Engineer Intern"
+          company="Merchantly"
+          duration="January 2026 – April 2026"
+          details={[
+            "Integrated Meta OAuth across Instagram and WhatsApp with RBAC, ownership validation, and secure multi-tenant account onboarding.",
+            "Engineered an asynchronous AWS SQS pipeline importing 10 Instagram assets per batch, with idempotency, ownership validation, three-attempt retries, and item-level failure tracking.",
+            "Secured OAuth credentials using AES-256-GCM encryption and versioned key rotation through AWS Secrets Manager.",
+            "Automated four notification workflows—orders, payments, shipping, and support—using WhatsApp Cloud API templates, with verified webhooks, delivery tracking, rate limiting, retries, DLQ handling, and usage metering.",
+          ]}
+          stack="Go · Gin · Next.js · AWS SQS · DynamoDB · Meta APIs"
+          linkedinLink="https://www.linkedin.com/company/135306830/"
         />
 
       </div>
